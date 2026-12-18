@@ -19,6 +19,16 @@ Law case data was scraped from two known public legal databases (https://www.dsa
 - **🧠 Hybrid Search**: Combines semantic vector search with keyword matching
 - **📈 High Performance**: Use of optimized Qdrant configurations for high speed and accuracy
 
+## 🧹 Data Cleaning Pipeline
+
+To ensure high-quality and reliable semantic search, I have implemented a robust data cleaning pipeline in `data/data_cleaning.ipynb` that processes the raw scraped data:
+
+- **Data Preparation**: Drops incomplete records and standardizes input formats.
+- **Court Name Standardization**: Uses regex and mapping to extract structured court types from abbreviated raw text.
+- **Text Sanitization**: Normalizes Unicode (NFC), cleans extraneous whitespace, and standardizes characters for consistency.
+- **Citation Parsing**: Automatically extracts legal references (laws, articles, precedents) to enrich case metadata.
+- **Outcome Classification**: Employs pattern-based heuristics to classify case results (e.g., ACCEPT, REJECT, ANNUL_TOTAL).
+
 ## 📋 Key Features
 
 <table>
@@ -39,16 +49,6 @@ Law case data was scraped from two known public legal databases (https://www.dsa
 
 </td>
 <td width="50%">
-
-## 🧹 Data Cleaning Pipeline
-
-To ensure high-quality and reliable semantic search, I have implemented a robust data cleaning pipeline in `data/data_cleaning.ipynb` that processes the raw scraped data:
-
-- **Data Preparation**: Drops incomplete records and standardizes input formats.
-- **Court Name Standardization**: Uses regex and mapping to extract structured court types from abbreviated raw text.
-- **Text Sanitization**: Normalizes Unicode (NFC), cleans extraneous whitespace, and standardizes characters for consistency.
-- **Citation Parsing**: Automatically extracts legal references (laws, articles, precedents) to enrich case metadata.
-- **Outcome Classification**: Employs pattern-based heuristics to classify case results (e.g., ACCEPT, REJECT, ANNUL_TOTAL).
 
 ### ⚙️ **Production Features**
 - **Docker Containerization**: Easy deployment with multi-stage builds
