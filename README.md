@@ -40,6 +40,16 @@ Law case data was scraped from two known public legal databases (https://www.dsa
 </td>
 <td width="50%">
 
+## 🧹 Data Cleaning Pipeline
+
+To ensure high-quality and reliable semantic search, I have implemented a robust data cleaning pipeline in `data/data_cleaning.ipynb` that processes the raw scraped data:
+
+- **Data Preparation**: Drops incomplete records and standardizes input formats.
+- **Court Name Standardization**: Uses regex and mapping to extract structured court types from abbreviated raw text.
+- **Text Sanitization**: Normalizes Unicode (NFC), cleans extraneous whitespace, and standardizes characters for consistency.
+- **Citation Parsing**: Automatically extracts legal references (laws, articles, precedents) to enrich case metadata.
+- **Outcome Classification**: Employs pattern-based heuristics to classify case results (e.g., ACCEPT, REJECT, ANNUL_TOTAL).
+
 ### ⚙️ **Production Features**
 - **Docker Containerization**: Easy deployment with multi-stage builds
 - **Horizontal Scaling**: Optimized Qdrant architecture
@@ -136,13 +146,6 @@ Building a RAG system for a highly specific and complex domain like Greek jurisp
 * **The Solution:** 
   * Build an automated evaluation pipeline to perform **A/B testing** across various chunking techniques.
   * Experiment with **Semantic Chunking** and **Document-Structure-Aware Parsing** (using regex or ASTs to respect the hierarchy of legal articles) to ensure chunks retain their complete legal meaning.
-
-### 3. 🧠 Advanced Data Processing & Entity Extraction
-* **The Challenge:** Currently, the system relies on raw text embeddings. It lacks a structured understanding of the specific legal entities mentioned within the texts.
-* **The Solution:** 
-  * Integrate advanced **NLP techniques (specifically Named Entity Recognition - NER)** tailored for the Greek language.
-  * Automatically extract and tag specific entities such as **cited legislation** (e.g., *Ν. 4139/2013*), **legal terminology**, **penalty types**, and **dates**.
-  * Use these extracted entities to enable **metadata filtering** (e.g., "Find cases similar to X, but *only* if they cite Law Y").
 
 ## 🛠️ Tech Stack
 
@@ -266,6 +269,7 @@ Greek_Law_Case_RAG/
 │   └── ragas_evaluation.py # RAGAS retrieval evaluation
 ├── data/                   # Data files
 │   ├── case_data.json     # Raw scraped data
+    ├── data_cleaning.ipynb # Data cleaning pipeline
 │   └── eval_dataset.json  # Evaluation dataset
 ├── Dockerfile             # Multi-stage Docker build
 ├── docker_compose.yml     # Service orchestration
