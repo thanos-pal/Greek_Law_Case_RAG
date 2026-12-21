@@ -1,5 +1,8 @@
 # GreekLawCase-RAG
 
+🐳 **Working implementation:** the severless version on AWS
+> lives in [Greek_Law_Case_RAG-severless](https://github.com/thanos-pal/Greek_Law_Case_RAG-severless).
+
 ## Problem Statement
 
 Existing Greek case law databases are notoriously slow, outdated, and rely on rigid, exact-match keyword searches. This creates a massive inefficiency: finding semantically similar precedents takes hours of manual filtering through clunky interfaces. This not only wastes valuable time but increases the risk of missing crucial, relevant law cases.
